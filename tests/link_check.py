@@ -33,6 +33,8 @@ EXCLUDED_DIR_NAMES = frozenset(
         "node_modules",
         "__pycache__",
         ".pytest_cache",
+        "_site",
+        "_site_src",
         ".ipynb_checkpoints",
         "dist",
         "build",
