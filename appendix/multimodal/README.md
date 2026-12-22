@@ -3,8 +3,8 @@
 
 ## Learning Objectives
 - Use vision APIs for image analysis, OCR, and document understanding
-- Generate images with DALL-E 3 and understand prompt engineering for images
-- Transcribe audio with Whisper and build text-to-speech
+- Generate images with GPT Image and understand prompt engineering for images
+- Transcribe audio and turn text into speech
 - Build multimodal RAG systems that combine text and images
 - Understand video generation and voice agents
 - Know when multimodal is worth the extra cost
@@ -15,16 +15,16 @@
 
 Most LLM apps use text-in, text-out. Multimodal LLMs extend this to:
 - **Vision**: Image + text -> text (describe, analyze, OCR, extract data)
-- **Generation**: Text -> image (DALL-E, Stable Diffusion, Flux)
-- **Video**: Text -> video (OpenAI Sora, Google Veo)
-- **Audio**: Audio -> text (Whisper), Text -> audio (TTS, Realtime API)
+- **Generation**: Text -> image (GPT Image, Stable Diffusion, Flux)
+- **Video**: Text -> video (Gemini Omni Flash)
+- **Audio**: Audio -> text (transcription), Text -> audio (TTS, Realtime API)
 - **Multimodal RAG**: Retrieve images + text, reason over both
 
 ---
 
 ## 1. Vision APIs — Analyzing Images
 
-### OpenAI GPT-4o Vision
+### OpenAI Vision
 
 ```python
 from openai import OpenAI
@@ -33,7 +33,7 @@ client = OpenAI()
 
 # Analyze an image from URL
 response = client.chat.completions.create(
-    model="gpt-4o",
+    model="gpt-6-luna",
     messages=[{
         "role": "user",
         "content": [
@@ -43,7 +43,7 @@ response = client.chat.completions.create(
             }}
         ]
     }],
-    max_tokens=500,
+    max_completion_tokens=500,
 )
 print(response.choices[0].message.content)
 ```
@@ -58,13 +58,13 @@ def encode_image(path):
     return base64.b64encode(Path(path).read_bytes()).decode()
 
 response = client.chat.completions.create(
-    model="gpt-4o",
+    model="gpt-6-luna",
     messages=[{
         "role": "user",
         "content": [
             {"type": "text", "text": "Extract all text from this screenshot."},
             {"type": "image_url", "image_url": {
-                "url": f"data:image/jpeg;base64,{encode_image('screenshot.png')}",
+                "url": f"data:image/png;base64,{encode_image('screenshot.png')}",
                 "detail": "high"  # "low" for faster/cheaper, "high" for dense images
             }}
         ]
@@ -100,39 +100,43 @@ response = client.messages.create(
 
 | Use Case | Example Prompt | Best Model |
 |----------|---------------|------------|
-| **OCR** | "Extract all text from this image" | GPT-4o, Claude |
-| **Document parsing** | "Extract the table as JSON" | GPT-4o |
-| **UI analysis** | "List all buttons and their labels" | GPT-4o |
-| **Chart reading** | "What are the values in this chart?" | GPT-4o, Claude |
+| **OCR** | "Extract all text from this image" | A small model first |
+| **Document parsing** | "Extract the table as JSON" | Standard tier |
+| **UI analysis** | "List all buttons and their labels" | Standard tier |
+| **Chart reading** | "What are the values in this chart?" | Standard tier; check the numbers |
 | **Medical imaging** | "Describe any abnormalities" | Specialized models |
-| **Code from screenshots** | "Generate HTML/CSS for this UI" | GPT-4o |
+| **Code from screenshots** | "Generate HTML/CSS for this UI" | Standard or large tier |
 
 ### Detail Parameter
 
-| Detail | Tokens | Cost | Best For |
-|--------|--------|------|----------|
-| `auto` | Varies | Varies | Default, let model decide |
-| `low` | ~85 | Cheap | Thumbnails, simple images |
-| `high` | ~1105 | Expensive | Dense text, detailed analysis |
+| Detail | Cost | Best For |
+|--------|------|----------|
+| `auto` | Varies | Default, let model decide |
+| `low` | Cheap | Thumbnails, simple images |
+| `high` | Expensive | Dense text, detailed analysis |
 
 ---
 
 ## 2. Image Generation
 
-### DALL-E 3
+### GPT Image
 
 ```python
+import base64
+
 response = client.images.generate(
-    model="dall-e-3",
+    model="gpt-image-2.6-flare",   # fast; "gpt-image-2.6-sunburst" for detailed work
     prompt="A serene Japanese garden with a wooden bridge over a koi pond, watercolor style",
     size="1024x1024",
-    quality="standard",  # "standard" or "hd"
-    n=1,
 )
 
-image_url = response.data[0].url
-revised_prompt = response.data[0].revised_prompt  # DALL-E may revise your prompt
+# The image comes back base64-encoded, not as a URL.
+with open("garden.png", "wb") as f:
+    f.write(base64.b64decode(response.data[0].b64_json))
 ```
+
+> DALL-E 3 was removed from the API on 12 May 2026. Code that reads
+> `response.data[0].url` was written for it and needs this change too.
 
 ### Prompt Engineering for Images
 
@@ -150,7 +154,7 @@ revised_prompt = response.data[0].revised_prompt  # DALL-E may revise your promp
 
 | Platform | Quality | Speed | Cost | Best For |
 |----------|---------|-------|------|----------|
-| DALL-E 3 | High | Medium | $0.04-0.08/image | General purpose |
+| GPT Image | Very High | Medium | Per token | General purpose, editing |
 | Stable Diffusion | High | Fast | Free (local) | Customization, fine-tuning |
 | Flux | Very High | Medium | Varies | Photorealism |
 | Midjourney | Very High | Medium | $10-60/mo | Artistic quality |
@@ -159,17 +163,25 @@ revised_prompt = response.data[0].revised_prompt  # DALL-E may revise your promp
 
 ## 3. Video Generation
 
-### OpenAI Sora / gpt-4o-video
+Hosted video models come and go quickly. OpenAI discontinued the Sora API on
+24 September 2026 with no direct replacement, and Google has shut down Veo 3.1 in the
+Gemini API. Google's current model for clips is Gemini Omni Flash:
 
 ```python
-response = client.images.generate(
-    model="gpt-4o-video",
-    prompt="A timelapse of a flower blooming in a garden, cinematic lighting",
-    size="1080p",
-)
+import base64
+from google import genai
 
-video_url = response.data[0].url
+video_client = genai.Client()   # reads GEMINI_API_KEY
+
+interaction = video_client.interactions.create(
+    model="gemini-omni-1.2-flash",
+    input="A timelapse of a flower blooming in a garden, cinematic lighting",
+)
+with open("flower.mp4", "wb") as f:
+    f.write(base64.b64decode(interaction.output_video.data))
 ```
+
+Put a video provider behind your own interface, so that replacing it is one change.
 
 ### Video Generation Best Practices
 
@@ -191,45 +203,34 @@ video_url = response.data[0].url
 
 ---
 
-## 4. Audio — Whisper Transcription
+## 4. Audio — Transcription and Speech
 
-### Basic Transcription
+### Transcribe a Recording
 
 ```python
-from pathlib import Path
-
 with open("recording.mp3", "rb") as f:
-    transcript = client.audio.transcriptions.create(
-        model="whisper-1",
-        file=f,
-        language="en",
-        response_format="verbose_json",
-    )
+    transcript = client.audio.transcriptions.create(model="gpt-transcribe", file=f)
 
 print(transcript.text)
-print(f"Language: {transcript.language}")
-print(f"Duration: {transcript.duration}s")
 ```
 
-### Transcription Formats
+Files can be up to 25 MB. For a microphone or a call, use the
+[Realtime transcription](https://developers.openai.com/api/docs/guides/realtime-transcription)
+API instead.
 
-| Format | Contents | Best For |
-|--------|----------|----------|
-| `text` | Just the text | Simple use cases |
-| `verbose_json` | Text + timestamps + language | Subtitles, analysis |
-| `srt` | Subtitle format | Video editing |
-| `vtt` | Web subtitle format | Web players |
+> **Moving off Whisper:** `whisper-1` and the `gpt-4o-transcribe` models shut down on <!-- historical-exception -->
+> 26 February 2027. OpenAI's own examples for word timestamps, speaker labels and
+> `srt`/`vtt` subtitles still use the retiring models. If you need those, run the
+> open-source [Whisper](https://github.com/openai/whisper) weights yourself.
 
 ### Speaker Diarization
 
 ```python
-# Whisper doesn't do speaker diarization natively
-# Use pyannote.audio for speaker identification
-
+# Who spoke when: a separate open-source model that runs beside transcription.
 from pyannote.audio import Pipeline
 
-diarization = Pipeline.from_pretrained("pyannote/speaker-diarization-3.1")
-diarization = diarization("recording.mp3")
+pipeline = Pipeline.from_pretrained("pyannote/speaker-diarization-3.1")
+diarization = pipeline("recording.mp3")
 
 for turn, _, speaker in diarization.itertracks(yield_label=True):
     print(f"[{turn.start:.1f}s -> {turn.end:.1f}s] {speaker}")
@@ -237,26 +238,28 @@ for turn, _, speaker in diarization.itertracks(yield_label=True):
 
 ### Text-to-Speech
 
+OpenAI's `/v1/audio/speech` models (`tts-1`, `tts-1-hd` and the mini TTS model) shut <!-- historical-exception -->
+down on 6 January 2027. Its replacement is a speech-to-speech model on the Realtime API,
+which is a different kind of integration. For plain text in and a file out, use a
+dedicated speech model such as Google's:
+
 ```python
-response = client.audio.speech.create(
-    model="tts-1",  # or "tts-1-hd" for higher quality
-    voice="alloy",  # alloy, echo, fable, onyx, nova, shimmer
-    input="Welcome to the LLM Engineering course!",
-    speed=1.0,  # 0.25 to 4.0
+import base64
+from google import genai
+
+speech_client = genai.Client(http_options={"api_version": "v1beta"})
+
+interaction = speech_client.interactions.create(
+    model="gemini-3.8-flash-tts",
+    input=[{"type": "user_input", "content": [
+        {"type": "text", "text": "Welcome to the LLM Engineering course!"},
+    ]}],
+    response_format={"type": "audio"},
+    generation_config={"speech_config": [{"voice": "Kore"}]},
 )
-response.stream_to_file("output.mp3")
+with open("welcome.wav", "wb") as f:
+    f.write(base64.b64decode(interaction.output_audio.data))
 ```
-
-### Voice Comparison
-
-| Voice | Style | Best For |
-|-------|-------|----------|
-| alloy | Neutral, balanced | General purpose |
-| echo | Male, clear | Narration |
-| fable | Expressive | Storytelling |
-| onyx | Deep, authoritative | Professional |
-| nova | Female, warm | Friendly assistant |
-| shimmer | Soft, gentle | Meditation, calm |
 
 ---
 
@@ -315,7 +318,7 @@ User Query
 [Context Assembly] --> Combine text + image context
     |
     v
-[Multimodal LLM] --> GPT-4o / Claude with both text and images
+[Multimodal LLM] --> any vision model, with both text and images
 ```
 
 ### CLIP for Image Embeddings
@@ -378,7 +381,7 @@ def multimodal_rag(query):
 ```python
 # Use vision to extract tables from images/PDFs
 response = client.chat.completions.create(
-    model="gpt-4o",
+    model="gpt-6-luna",
     messages=[{
         "role": "user",
         "content": [
@@ -406,22 +409,22 @@ PDF -> Page Images -> Vision API -> Structured Data
 
 ## 8. Cost Analysis
 
-### Vision API Costs (Approximate)
+Images bill as input tokens, and the count depends on the model, the image size and the
+`detail` setting. A table of prices would be wrong within months, so measure your own:
 
-| Model | Input Tokens | Output Tokens | Cost per 1K Images |
-|-------|-------------|---------------|-------------------|
-| GPT-4o (low detail) | ~85/image | ~100 | ~$0.15 |
-| GPT-4o (high detail) | ~1105/image | ~100 | ~$2.00 |
-| Claude Sonnet 5 | ~1500/image | ~100 | ~$3.00 |
-| GPT-4o-mini | ~85/image | ~100 | ~$0.05 |
+```python
+response = client.responses.create(
+    model="gpt-6-luna",
+    input=[{"role": "user", "content": [
+        {"type": "input_text", "text": "What is this?"},
+        {"type": "input_image", "image_url": IMAGE_URL, "detail": "low"},
+    ]}],
+)
+print(response.usage.input_tokens)   # multiply by the model's input price
+```
 
-### Audio Costs
-
-| Model | Cost |
-|-------|------|
-| Whisper-1 | $0.006/minute |
-| TTS-1 | $0.015/1K chars |
-| TTS-1-HD | $0.030/1K chars |
+Run it at `low` and at `high` on one of your real images, then multiply by your monthly
+volume. Current prices for each model are in [`llm/models.json`](../../llm/models.json).
 
 ### Cost Optimization Tips
 
@@ -455,7 +458,7 @@ PDF -> Page Images -> Vision API -> Structured Data
 |---------|-----|
 | Vision API can't read text in image | Use detail: "high" for dense images |
 | Image generation produces poor results | Be specific about style, composition, lighting |
-| Whisper transcription is inaccurate | Specify language parameter; use verbose_json |
+| Transcription is inaccurate | Clean up the audio; split long recordings at silences |
 | Audio file too large | Compress with ffmpeg; split into chunks |
 | CLIP retrieval returns wrong images | Try larger CLIP model; add metadata filtering |
 | Video generation produces artifacts | Simplify prompt; describe motion clearly |
@@ -472,11 +475,11 @@ PDF -> Page Images -> Vision API -> Structured Data
 
 ## Exercises
 
-1. **Screenshot to Code**: Take a UI screenshot, send to GPT-4o, ask for HTML/CSS. How close is the output?
+1. **Screenshot to Code**: Take a UI screenshot, send it to a vision model, ask for HTML/CSS. How close is the output?
 2. **Receipt Parser**: Build a function that takes a receipt photo and extracts: store, date, items, total.
 3. **Image RAG**: Build a 10-image library with CLIP. Retrieve relevant images for text queries.
 4. **Cost Comparison**: Run same analysis with text-only vs vision API. Compare quality and cost.
-5. **Multimodal Pipeline**: (1) Transcribe audio with Whisper, (2) summarize, (3) generate illustration with DALL-E.
+5. **Multimodal Pipeline**: (1) Transcribe a recording, (2) summarize it, (3) generate an illustration.
 6. **Table Extraction**: Extract a table from a photo. Convert to pandas DataFrame.
 7. **Voice Agent**: Build a simple voice agent that responds to weather queries.
 

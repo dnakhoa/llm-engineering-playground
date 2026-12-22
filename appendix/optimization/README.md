@@ -203,7 +203,7 @@ See `optimization_example.py` for practical optimization code.
 
 2. **Semantic Cache Implementation**: Build a semantic cache using sentence-transformers and cosine similarity. Test it with 20 semantically similar but syntactically different queries. What's your hit rate at threshold 0.85 vs 0.95?
 
-3. **Model Router**: Build a simple router that classifies queries as "simple", "medium", or "complex" using keyword matching or a small model. Route simple queries to gpt-4o-mini, complex to gpt-4o. Estimate the cost savings.
+3. **Model Router**: Build a simple router that classifies queries as "simple", "medium", or "complex" using keyword matching or a small model. Route simple queries to gpt-6-luna, complex to gpt-6-sol. Estimate the cost savings.
 
 4. **Token Budget**: Given a 4000-token context window, allocate tokens across: system prompt (10%), conversation history (40%), retrieved documents (40%), response (10%). Build a function that trims content to fit each budget.
 
@@ -221,9 +221,9 @@ Prompt caching lets you pay **once** for a large, stable context prefix (system 
 |-----------|----------------|-----|
 | Cache WRITE (5-min) | 1.25× input | 5 minutes (resets on each read) |
 | Cache WRITE (1-hour) | 2.0× input  | 1 hour |
-| Cache READ  | **0.1× input** | — |
+| Cache READ  | **0.1× input** (0.05× on Opus and Sonnet 5.5 and later, 0.025× on Fable 5.1 and later) | — |
 
-Minimum tokens: 512 (Fable 5/Mythos 5), 1,024 (Opus 4.8, Sonnet 5), 4,096 (Opus 4.5/4.6).
+Minimum tokens: 512 (Fable 5 and later, Opus 5 and later, Sonnet 5.5 and later, Haiku 5.5), 1,024 (Opus 4.8, Sonnet 5, Sonnet 4.6), 2,048 (Opus 4.7), 4,096 (Opus 4.6, Haiku 4.5). A shorter prefix is not cached, and there is no error ([current list](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)).
 
 #### Automatic Caching (Simplest)
 
@@ -279,7 +279,7 @@ from openai import OpenAI
 client = OpenAI()
 
 response = client.chat.completions.create(
-    model="gpt-4o",
+    model="gpt-6-luna",
     messages=[
         {"role": "system", "content": "You are..." + large_stable_context},
         {"role": "user",   "content": user_question}

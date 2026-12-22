@@ -52,6 +52,11 @@ class TestDenylistDataFile:
         [
             ('model="gpt-4o-mini"', "gpt-4o-mini"),
             ('model="gpt-4o-mini-transcribe"', "gpt-4o-mini"),
+            ('model="gpt-4o"', "gpt-4o"),
+            ('model="gpt-4o-mini-tts"', "openai-retired-media-models"),
+            ('model="dall-e-3"', "openai-retired-media-models"),
+            ('model="gpt-image-2"', "openai-retired-media-models"),
+            ('model="deepseek-chat"', "deepseek-legacy-names"),
             ('model="gpt-3.5-turbo"', "gpt-3.5-turbo"),
             ('model = "gpt-4"', "gpt-4-as-default"),
             ("meta-llama/Llama-2-7b-chat-hf", "llama-2"),
@@ -77,7 +82,8 @@ class TestDenylistDataFile:
             'model="gpt-5.1"',
             'model="claude-sonnet-5"',
             'model="llama3.2"',
-            'model="gpt-4o-mini-tts"',  # the current text-to-speech model, not gpt-4o-mini
+            'model="gpt-image-2.6-flare"',
+            'model="deepseek-flash"',
             "from langchain_openai import ChatOpenAI",
             "client.responses.create(model=model, tools=tools)",
             "MCP protocol version 2026-07-28",

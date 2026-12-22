@@ -73,3 +73,7 @@ coverage/
 # and they live in company/recordings/.
 *.recording.json
 !company/recordings/*.recording.json
+
+# Website build (site/build.py)
+_site/
+_site_src/

@@ -77,7 +77,7 @@ START: You want your LLM to do something it doesn't do well today.
 - ❌ "The model doesn't know our company's data" → Use RAG
 - ❌ "We want it to sound more professional" → System prompt + few-shot
 - ❌ "We have 20 examples" → Not enough; collect more or use few-shot
-- ❌ "GPT-4 does it, we want a cheaper model" → Try gpt-4o-mini first; it's 16× cheaper
+- ❌ "The big model does it, we want a cheaper one" → Try the small tier first: gpt-6-luna costs a twentieth of gpt-6-sol
 - ❌ "We want to add new knowledge from 2025" → RAG or use a newer model
 
 ---
@@ -180,11 +180,17 @@ Only update a small subset of parameters:
 ### Step 2: Choose Base Model
 
 **Popular Choices:**
-- **Llama 2/3** (Meta): General purpose, good performance
+- **Qwen** (Alibaba): Sizes from under 1B up, and the family TRL's own examples train
+- **Llama** (Meta): General purpose, widely supported
 - **Mistral** (Mistral AI): Efficient, strong reasoning
 - **Phi** (Microsoft): Small but capable
-- **Falcon** (TII): Open weights, permissive license
 - **Gemma** (Google): Lightweight, well-documented
+
+> **Open weights are the main route now.** OpenAI shut down its self-serve fine-tuning
+> API on 15 December 2026. Models already trained there keep answering until their base
+> model retires, but nobody can start a new job
+> ([notice](https://developers.openai.com/api/docs/deprecations)). A LoRA adapter you
+> trained on open weights is a file you keep.
 
 ### Step 3: Select Training Framework
 

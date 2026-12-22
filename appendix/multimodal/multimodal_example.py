@@ -1,14 +1,15 @@
 """Multimodal examples — vision, image generation, audio transcription.
 
+Put a short recording at recording.mp3 (or set AUDIO_FILE) to run the audio step.
+
 Images and audio are not part of the course's text-only provider layer (llm/), so
 this page calls OpenAI's SDK directly: vision through the Responses API, which
 current OpenAI models use, and the dedicated image and audio models.
 
-Models (checked against OpenAI's deprecations page, 2026-09-26):
+Models (checked against OpenAI's deprecations page, 2026-12-23):
     VISION_MODEL   an OpenAI chat model from llm/models.json
-    IMAGE_MODEL    gpt-image-2      (replaces dall-e-3, shut down 2026-05-12)
-    TTS_MODEL      gpt-4o-mini-tts
-    STT_MODEL      gpt-transcribe   (replaces whisper-1, shutting down 2027-02-26)
+    IMAGE_MODEL    gpt-image-2.6-flare
+    STT_MODEL      gpt-transcribe
 """
 
 import os, sys, base64, json
@@ -23,8 +24,7 @@ from openai import OpenAI
 client = OpenAI()
 
 VISION_MODEL = "gpt-6-luna"
-IMAGE_MODEL = "gpt-image-2"
-TTS_MODEL = "gpt-4o-mini-tts"
+IMAGE_MODEL = "gpt-image-2.6-flare"
 STT_MODEL = "gpt-transcribe"
 
 CAT_URL = "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Cat03.jpg/1200px-Cat03.jpg"
@@ -85,27 +85,15 @@ print(f"   {G}✓{RESET} Image saved to {image_path}")
 
 
 # ── 4. Audio Transcription ───────────────────────────────────────────────────
-step(4, "Audio — Text to Speech, then Transcription")
+step(4, "Audio — Transcription")
 
-# Create a small test audio file using TTS, then transcribe it
-print("   Creating test audio with TTS...")
-audio_path = Path("test_audio.mp3")
-with client.audio.speech.with_streaming_response.create(
-    model=TTS_MODEL,
-    voice="alloy",
-    input="Large language models have revolutionized natural language processing. They can understand context, generate human-like text, and reason about complex problems.",
-) as tts_response:
-    tts_response.stream_to_file(audio_path)
-print(f"   {G}✓{RESET} Audio saved to {audio_path}")
-
-# Transcribe it back
-with open(audio_path, "rb") as f:
-    transcript = client.audio.transcriptions.create(model=STT_MODEL, file=f)
-
-print(f"   Transcript: {transcript.text}")
-
-# Cleanup
-audio_path.unlink()
+audio_path = Path(os.getenv("AUDIO_FILE", "recording.mp3"))
+if audio_path.is_file():
+    with open(audio_path, "rb") as f:
+        transcript = client.audio.transcriptions.create(model=STT_MODEL, file=f)
+    print(f"   Transcript: {transcript.text}")
+else:
+    print(f"   {DIM}Skipped: no recording at {audio_path}. Record a few seconds and run again.{RESET}")
 
 
 # ── 5. Multimodal Pipeline — Image description → Summary ─────────────────────
@@ -136,5 +124,5 @@ print(f"  {DIM}What you saw:{RESET}")
 print(f"  1. Vision: analyzed images from URLs through the Responses API")
 print(f"  2. OCR: extracted text from images")
 print(f"  3. Image generation: created a diagram with {IMAGE_MODEL}")
-print(f"  4. Audio: text to speech, then transcription with {STT_MODEL}")
+print(f"  4. Audio: transcription with {STT_MODEL}, if you gave it a recording")
 print(f"  5. Pipeline: image → structured JSON report\n")

@@ -227,7 +227,7 @@ response = client.messages.create(
 **First request**: cache WRITE — full input token cost. **Subsequent requests (within 5 min)**: cache READ — 10% of input token cost.
 
 **Requirements:**
-- Minimum 512 tokens (Fable 5), 1,024 tokens (Opus 4.8, Sonnet 5), 4,096 tokens (Opus 4.5/4.6)
+- Minimum 512 tokens (Fable 5 and later, Opus 5 and later, Sonnet 5.5 and later, Haiku 5.5), 1,024 tokens (Opus 4.8, Sonnet 5), 4,096 tokens (Opus 4.6, Haiku 4.5)
 - Up to 4 cache breakpoints per request
 - 20-block lookback window for finding prior cache entries
 
@@ -242,7 +242,7 @@ from openai import OpenAI
 client = OpenAI()
 
 response = client.chat.completions.create(
-    model="gpt-4o",
+    model="gpt-6-luna",
     messages=[
         {"role": "system", "content": "You are an expert..." + large_reference_text},
         {"role": "user", "content": user_question}

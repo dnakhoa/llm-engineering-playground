@@ -198,10 +198,10 @@ class CostRecord:
 
 # Pricing per 1K tokens (update regularly — treat this dict as config, not code!)
 MODEL_PRICING = {
-    "gpt-4o": {"prompt": 0.0025, "completion": 0.010},
-    "gpt-4o-mini": {"prompt": 0.00015, "completion": 0.0006},
+    "gpt-6-sol": {"prompt": 0.002, "completion": 0.010},
+    "gpt-6-luna": {"prompt": 0.0001, "completion": 0.0005},
     "claude-haiku-4-5": {"prompt": 0.001, "completion": 0.005},
-    "claude-sonnet-5": {"prompt": 0.003, "completion": 0.015},
+    "claude-sonnet-5": {"prompt": 0.002, "completion": 0.010},
     "claude-opus-5": {"prompt": 0.005, "completion": 0.025},
     "llama-3-70b": {"prompt": 0.0008, "completion": 0.0008},
 }
@@ -833,7 +833,7 @@ prompts:
   - file://prompts/summarizer/v3.txt
 
 providers:
-  - openai:chat:gpt-4o-mini
+  - openai:chat:gpt-6-luna
 
 tests:
   - vars:

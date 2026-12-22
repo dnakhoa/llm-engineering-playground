@@ -56,105 +56,54 @@ python -m checks --mode offline      # no key, no network, $0
 It ends with `Passed through module 4 of 4.` To grade your own agent, point
 `--agent` at it: `python -m checks --agent my_agent:run --mode offline`.
 
-## The Appendix demo (live key)
+## The 60-second demo
 
 ```bash
-git clone https://github.com/dnakhoa/llm-engineering-playground.git
-cd llm-engineering-playground
-pip install -r requirements.txt
-cp .env.example .env    # add ONE API key (OpenAI, Anthropic, DeepSeek, Ollama...)
-python demo.py          # see the full pipeline in 60 seconds
-```
-
-The demo auto-detects your LLM provider and runs RAG + guardrails + caching + observability — no server needed.
-
-## Run the Demo Locally
-
-### Prerequisites
-
-- Python 3.10+
-- An API key from one of:
-  | Provider | Env Variable | Cost |
-  |----------|-------------|------|
-  | OpenAI | `OPENAI_API_KEY` | Pay-as-you-go |
-  | Anthropic | `ANTHROPIC_API_KEY` | Pay-as-you-go |
-  | DeepSeek | `DEEPSEEK_API_KEY` | Very cheap |
-  | xAI Grok | `GROK_API_KEY` | Pay-as-you-go |
-  | Qwen | `QWEN_API_KEY` | Cheap |
-  | Ollama | `OPENAI_BASE_URL=http://localhost:11434/v1` | Free (local) |
-
-### Step 1: Clone and install
-
-```bash
-git clone https://github.com/dnakhoa/llm-engineering-playground.git
-cd llm-engineering-playground
-python3 -m venv .venv && source .venv/bin/activate  # optional but recommended
-pip install -r requirements.txt
-```
-
-### Step 2: Set your API key
-
-```bash
-cp .env.example .env
-# Edit .env and uncomment + fill in ONE provider key, e.g.:
-# OPENAI_API_KEY=sk-your-key-here
-```
-
-### Step 3: Run the 60-second demo
-
-```bash
+cp .env.example .env    # add ONE API key
 python demo.py
 ```
 
-This runs a self-contained pipeline that shows:
-1. **Provider auto-detection** — finds your key and selects the model
-2. **RAG retrieval** — embeds 6 docs, retrieves relevant chunks for a query
-3. **Input guardrails** — detects and blocks prompt injection attempts
-4. **Semantic caching** — demonstrates cache hit on similar queries
-5. **Output guardrails** — filters PII (SSNs, credit cards) from responses
-6. **Cost tracking** — estimates token usage and dollar cost
+It answers one question with retrieval, input and output guardrails, a response cache
+and a cost line, in a single model call. It needs no server and no database.
 
-No server, no database — just `python demo.py`.
+It picks the cheapest model in [`llm/models.json`](llm/models.json) for whichever key it
+finds. Set `LLM_MODEL` to choose another.
 
-### Step 4: Go deeper in the Appendix
+| Provider | Variable in `.env` | Default model |
+|----------|--------------------|---------------|
+| OpenAI | `OPENAI_API_KEY` | `gpt-6-luna` |
+| Anthropic | `ANTHROPIC_API_KEY` | `claude-haiku-4-5` |
+| Google | `GEMINI_API_KEY` | `gemini-3.8-flash` |
+| DeepSeek | `DEEPSEEK_API_KEY` | `deepseek-flash` |
+| xAI | `XAI_API_KEY` | `grok-4.7` |
+| Ollama, or any OpenAI-compatible server | `LLM_PROVIDER=ollama` | `llama3.2` (free, local) |
 
-Every topic below lives in its own folder under [`appendix/`](appendix/README.md), with a
-README, a notebook and its own `requirements.txt`.
-
-### Troubleshooting
-
-| Problem | Fix |
-|---------|-----|
-| `ModuleNotFoundError: No module named 'dotenv'` | Run `pip install python-dotenv` |
-| `openai.AuthenticationError` | Check your `.env` has a valid API key |
-| `chromadb` install fails on Mac | Use `pip install chromadb --no-cache-dir` |
-| Ollama connection refused | Start Ollama first: `ollama serve` |
+Something not working? See [SETUP.md](SETUP.md).
 
 ## Appendix topics
 
-The original 17 modules, now reference material alongside the Spine:
-
-> The modules now live as topic folders in the [Appendix](appendix/README.md).
+Reference material alongside the Spine. Read any topic on its own, in any order. Each has a
+README, runnable code and its own `requirements.txt`.
 
 | Module | Topic | Key Focus | Time | Difficulty |
 |--------|-------|-----------|------|------------|
-| 00 | LLM Foundations | Tokens, embeddings, context, Responses API, reasoning | ~1h | ⭐ Beginner |
-| 01 | Prompt Engineering | Zero/few-shot, CoT, structured output, reasoning models | ~1.5h | ⭐ Beginner |
-| 02 | RAG Systems | Vector DB, chunking, HyDE, CRAG, Graph RAG, evaluation | ~2h | ⭐⭐ Intermediate |
-| 03 | Fine-Tuning | LoRA, QLoRA, model merging, interpretability | ~2h | ⭐⭐ Intermediate |
-| 04 | Evaluation | LLM-as-judge, benchmarks, A/B testing | ~2h | ⭐⭐ Intermediate |
-| 05 | Deployment | Cloud APIs, streaming, edge deployment, SLMs | ~2h | ⭐⭐ Intermediate |
-| 06 | Optimization | Prompt caching, quantization, model routing | ~2h | ⭐⭐ Intermediate |
-| 07 | Agentic Workflows | LangGraph, Agent SDKs, ACI, multi-agent | ~3.5h | ⭐⭐⭐ Advanced |
-| 08 | LLM Ops | Tracing, drift detection, prompt versioning | ~2h | ⭐⭐ Intermediate |
-| 09 | EvalOps | CI/CD for LLMs, synthetic data, regression testing | ~1.5h | ⭐⭐ Intermediate |
-| 10 | Gateway & Guardrails | Auth, rate limiting, injection detection, PII | ~2h | ⭐⭐ Intermediate |
-| 11 | Memory & Context | Short/long-term memory, hierarchical systems | ~2h | ⭐⭐ Intermediate |
-| 12 | Context Engineering | U-curve, observation masking, prefix caching | ~2h | ⭐⭐⭐ Advanced |
-| 13 | Agent Harness & Loops | Loop engineering, task budgets, outcome loops, journals | ~3h | ⭐⭐⭐ Advanced |
-| 14 | MCP & Tool Design | MCP, A2A, ACI, Secure Tunnels, Computer Use | ~2h | ⭐⭐⭐ Advanced |
-| 15 | Multimodal | Vision, image gen, video, audio, voice agents | ~2h | ⭐⭐ Intermediate |
-| 16 | Graph Engineering | State graphs, checkpointers, knowledge graphs, Graph RAG | ~3h | ⭐⭐⭐ Advanced |
+| 00 | [LLM Foundations](appendix/foundations/) | Tokens, embeddings, context, Responses API, reasoning | ~1h | ⭐ Beginner |
+| 01 | [Prompt Engineering](appendix/prompt-engineering/) | Zero/few-shot, CoT, structured output, reasoning models | ~1.5h | ⭐ Beginner |
+| 02 | [RAG Systems](appendix/rag/) | Vector DB, chunking, HyDE, CRAG, Graph RAG, evaluation | ~2h | ⭐⭐ Intermediate |
+| 03 | [Fine-Tuning](appendix/fine-tuning/) | LoRA, QLoRA, model merging, interpretability | ~2h | ⭐⭐ Intermediate |
+| 04 | [Evaluation](appendix/evaluation/) | LLM-as-judge, benchmarks, A/B testing | ~2h | ⭐⭐ Intermediate |
+| 05 | [Deployment](appendix/deployment/) | Cloud APIs, streaming, edge deployment, SLMs | ~2h | ⭐⭐ Intermediate |
+| 06 | [Optimization](appendix/optimization/) | Prompt caching, quantization, model routing | ~2h | ⭐⭐ Intermediate |
+| 07 | [Agentic Workflows](appendix/agent-frameworks/) | LangGraph, Agent SDKs, ACI, multi-agent | ~3.5h | ⭐⭐⭐ Advanced |
+| 08 | [LLM Ops](appendix/observability/) | Tracing, drift detection, prompt versioning | ~2h | ⭐⭐ Intermediate |
+| 09 | [EvalOps](appendix/evalops/) | CI/CD for LLMs, synthetic data, regression testing | ~1.5h | ⭐⭐ Intermediate |
+| 10 | [Gateway & Guardrails](appendix/guardrails/) | Auth, rate limiting, injection detection, PII | ~2h | ⭐⭐ Intermediate |
+| 11 | [Memory & Context](appendix/memory/) | Short/long-term memory, hierarchical systems | ~2h | ⭐⭐ Intermediate |
+| 12 | [Context Engineering](appendix/context-engineering/) | U-curve, observation masking, prefix caching | ~2h | ⭐⭐⭐ Advanced |
+| 13 | [Agent Harness & Loops](appendix/agent-harness/) | Loop engineering, task budgets, outcome loops, journals | ~3h | ⭐⭐⭐ Advanced |
+| 14 | [MCP & Tool Design](appendix/mcp/) | MCP, A2A, ACI, Secure Tunnels, Computer Use | ~2h | ⭐⭐⭐ Advanced |
+| 15 | [Multimodal](appendix/multimodal/) | Vision, image gen, video, audio, voice agents | ~2h | ⭐⭐ Intermediate |
+| 16 | [Graph Engineering](appendix/graph-engineering/) | State graphs, checkpointers, knowledge graphs, Graph RAG | ~3h | ⭐⭐⭐ Advanced |
 
 ### 🧱 Module 0: LLM Foundations
 **Start Here** - The mental models every LLM engineer needs
@@ -321,7 +270,7 @@ The original 17 modules, now reference material alongside the Spine:
 
 ### 🔌 Module 14: MCP & Tool Design
 **Tool Interfaces** - Build tools agents can actually use correctly
-- Model Context Protocol (MCP spec 2025-06-18) — architecture and primitives
+- Model Context Protocol (MCP spec 2026-07-28) — architecture and primitives
 - Building MCP servers in Python with FastMCP (stdio + HTTP transport)
 - Tool descriptions as routing signals — what makes an agent call the right tool
 - Schema design to eliminate ambiguous arguments
@@ -336,10 +285,10 @@ The original 17 modules, now reference material alongside the Spine:
 
 ### 🖼️ Module 15: Multimodal LLMs
 **Vision, Audio, Video & Image Generation** - Handle more than just text
-- Vision APIs (GPT-4o, Claude Vision) for image analysis and OCR
-- Image generation with DALL-E 3
-- Video generation (Sora, gpt-4o-video)
-- Audio transcription with Whisper and text-to-speech
+- Vision APIs (OpenAI, Claude) for image analysis and OCR
+- Image generation with GPT Image
+- Video generation (Gemini Omni Flash)
+- Audio transcription and text-to-speech
 - Realtime Audio / Voice Agents
 - CLIP embeddings for image retrieval
 - Multimodal RAG combining text and images
@@ -365,8 +314,8 @@ The original 17 modules, now reference material alongside the Spine:
 ## Built With
 
 - **Python 3.10+** — core language
-- **LangChain / LangGraph** — agent orchestration
-- **OpenAI / Anthropic SDKs** — multi-provider LLM access
+- **[llm/](llm/README.md)** — the course's own provider layer, over raw HTTP
+- **LangChain / LangGraph** — the framework topics in the Appendix
 - **ChromaDB** — vector database
 - **FastAPI** — production API
 - **Gradio** — web interface
@@ -385,8 +334,8 @@ Foundations  Prompting    RAG        Deployment  Agents
 
 Do these five and you'll have shipped something real. Then come back for the rest.
 
-### Learning Path: Full Curriculum — All 17 Modules
-Work through all 17 modules in order. Each builds on the previous.
+### Learning Path: Everything
+Follow the Spine in order, and open an Appendix topic whenever a module leaves you wanting more.
 
 ### Learning Path: Fill Your Gaps
 | Gap | Go to |
@@ -402,59 +351,13 @@ Work through all 17 modules in order. Each builds on the previous.
 
 ---
 
-## Getting Started
-
-See [SETUP.md](SETUP.md) for the full environment guide — API keys, virtual env, troubleshooting.
-
-### Quick Start
-
-```bash
-# 1. Create and activate a virtual environment
-python -m venv .venv && source .venv/bin/activate
-
-# 2. Install all dependencies
-pip install -r requirements.txt
-
-# 3. Set up your API keys
-cp .env.example .env    # then edit .env with your keys
-
-# 4. Start learning interactively
-jupyter notebook
-```
-
-### Prerequisites
-- Basic Python or TypeScript knowledge
-- An API key from any supported provider: **OpenAI**, **Anthropic**, **DeepSeek**, **Grok (xAI)**, **Qwen (Alibaba)**, or **Ollama** (local)
-- GPU optional (Module 03 fine-tuning only — use Google Colab if needed)
-
-### Supported Providers
-
-The course works with any LLM provider. Just set one key in `.env`:
-
-| Provider | Env Variable | Default Model | Cost |
-|----------|-------------|---------------|------|
-| OpenAI | `OPENAI_API_KEY` | gpt-4o-mini (or gpt-5.6 for reasoning) | Pay-as-you-go |
-| Anthropic | `ANTHROPIC_API_KEY` | claude-sonnet-5 (or claude-opus-5 for complex) | Pay-as-you-go |
-| DeepSeek | `DEEPSEEK_API_KEY` | deepseek-chat | Very cheap |
-| xAI Grok | `GROK_API_KEY` | grok-3-mini | Pay-as-you-go |
-| Qwen | `QWEN_API_KEY` | qwen-plus | Cheap |
-| Ollama | `OPENAI_BASE_URL=http://localhost:11434/v1` | llama3.2 | Free (local) |
-
-### Learning Path
-
-1. **Start with Module 1** - Even if you're experienced, review prompt engineering fundamentals
-2. **Follow the sequence** - Each module builds on previous concepts
-3. **Run the examples** - Execute the code files to see concepts in action
-4. **Experiment** - Modify examples and observe the effects
-5. **Build projects** - Combine concepts from multiple modules
-
 ## How to Use This Playground
 
 ### For Self-Study
-1. Read the README.md in each module folder
-2. Run the example Python files
-3. Experiment with different parameters
-4. Apply concepts to your own use cases
+1. Start with [Spine 1](spine/01-loop/README.md) and run its Checks offline
+2. Point the Checks at your own agent
+3. Open an Appendix topic when you need the background
+4. Repeat with the next Spine module
 
 ### For Teams
 1. Use as training material for new team members
@@ -472,10 +375,13 @@ llm-engineering-playground/
 ├── requirements.txt                   # All dependencies
 ├── .env.example                       # API key template → copy to .env
 │
+├── spine/                             # The course: one agent, hardened module by module
+├── checks/                            # Grades your agent (python -m checks)
+├── skills/grader/                     # The same Checks, from your coding agent
 ├── llm/                               # Provider layer and model registry
 │
 ├── shared/
-│   └── provider.py                    # Legacy multi-provider helper (being replaced by llm/)
+│   └── provider.py                    # Old multi-provider helper, replaced by llm/
 │
 ├── tests/                             # Unit tests, stale-reference lint, link check
 │
@@ -549,7 +455,7 @@ llm-engineering-playground/
 ## Resources
 
 ### Documentation
-- [LangChain Docs](https://python.langchain.com/)
+- [LangChain Docs](https://docs.langchain.com/)
 - [Hugging Face Transformers](https://huggingface.co/docs/transformers)
 - [OpenAI API Reference](https://platform.openai.com/docs)
 - [OpenAI Responses API](https://platform.openai.com/docs/guides/responses)
@@ -568,17 +474,6 @@ llm-engineering-playground/
 
 ### Research
 - [arXiv cs.CL](https://arxiv.org/list/cs.CL/recent) (Computation and Language)
-- [Papers With Code](https://paperswithcode.com/area/natural-language-processing)
-
-
-
-## Why Students Love This Course
-
-- **Hands-on from day one** — every module has runnable code and exercises
-- **Production-ready** — covers the gaps other courses miss (context engineering, agent harness, eval ops)
-- **Multi-provider** — works with OpenAI, Anthropic, DeepSeek, Grok, Qwen, or Ollama
-- **Always up-to-date** — covers the latest: adaptive thinking and effort, task budgets, outcome loops, MCP, A2A, graph engineering
-- **Tests included** — 21 unit tests to verify your understanding
 
 ## 📖 Glossary
 
@@ -626,7 +521,7 @@ llm-engineering-playground/
 
 ## License
 
-This educational resource is provided for learning purposes. Feel free to use, modify, and share.
+[MIT](LICENSE). Use it, change it and share it.
 
 **Keywords:** LLM, LLM course, AI engineering, prompt engineering, RAG, retrieval augmented generation, fine-tuning, AI agents, LangChain, LangGraph, MCP, vector database, embedding, context engineering, loop engineering, graph engineering, agent harness, knowledge graph, GraphRAG, durable execution, LLM deployment, AI evaluation, guardrails, LLM observability, multimodal AI, voice agents
 

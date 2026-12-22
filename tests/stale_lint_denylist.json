@@ -1,12 +1,30 @@
 {
   "$comment": "Denylist for the stale-reference lint (tests/test_stale_references.py). One entry per retired model ID or dead API. 'pattern' is a Python regular expression; 'hint' is the replacement the reader should reach for instead. A line carrying the marker 'historical-exception' is allowed to mention any of these.",
-  "verified": "2026-09-26",
+  "verified": "2026-12-23",
   "entries": [
     {
       "id": "gpt-4o-mini",
       "pattern": "(?i)gpt-4o-mini(?!-tts\\b)",
-      "description": "Retired OpenAI model ID, used as the course default throughout the old modules. gpt-4o-mini-tts, the current text-to-speech model, is a different model and is not matched.",
+      "description": "Retired OpenAI model ID, used as the course default throughout the old modules. gpt-4o-mini-tts is a different model with its own entry.",
       "hint": "Use a current model ID from the model registry (docs/adr/0002-provider-agnostic-capability-aware.md)."
+    },
+    {
+      "id": "gpt-4o",
+      "pattern": "(?i)\\bgpt-4o(?!-mini)",
+      "description": "OpenAI model ID, shut down on 2027-01-14 with the mini version.",
+      "hint": "Use a current model ID from the model registry (llm/models.json)."
+    },
+    {
+      "id": "openai-retired-media-models",
+      "pattern": "(?i)[\"'`](?:dall-e-[23]|sora-2(?:-pro)?|whisper-1|tts-1(?:-hd)?|gpt-4o-mini-tts|gpt-image-(?:1|2)(?:-[a-z0-9-]+)?)[\"'`]",
+      "description": "OpenAI image, video, transcription and speech model IDs that are shut down or have a shutdown date (deprecations page, read 2026-12-23).",
+      "hint": "Use the replacement that OpenAI's deprecations page names, as appendix/multimodal/ does."
+    },
+    {
+      "id": "deepseek-legacy-names",
+      "pattern": "[\"'`]deepseek-(?:chat|reasoner)[\"'`]",
+      "description": "DeepSeek API names discontinued on 2026-07-24.",
+      "hint": "Use a current DeepSeek model ID from the model registry (llm/models.json)."
     },
     {
       "id": "gpt-3.5-turbo",
