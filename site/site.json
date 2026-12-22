@@ -1,0 +1,170 @@
+{
+  "title": "Graded, Attacked, Budgeted: Take One Agent to Production",
+  "description": "A free, hands-on course that takes one AI support agent to production: a loop with no framework, checks that grade its actions, traces and cost.",
+  "author": "Ngoc Anh Khoa Doan",
+  "author_url": "https://github.com/dnakhoa",
+  "repo": "dnakhoa/llm-engineering-playground",
+  "base_url": "https://dnakhoa.github.io/llm-engineering-playground/",
+  "goatcounter": "everything-data-structures",
+  "must_list": [
+    "spine/*/README.md",
+    "appendix/*/README.md"
+  ],
+  "leave_out": [
+    "appendix/typescript/README.md"
+  ],
+  "sections": [
+    {
+      "pages": [
+        {
+          "src": "README.md",
+          "nav": "Course home",
+          "title": "Take One AI Agent to Production: Free Hands-On Course",
+          "description": "Build one AI support agent from scratch and take it to production, with checks that grade what it did, not what it said. Free, and runs offline without a key."
+        }
+      ]
+    },
+    {
+      "name": "The Spine",
+      "pages": [
+        {
+          "src": "spine/01-loop/README.md",
+          "nav": "1. Loop",
+          "title": "Build an AI Agent Loop in Python Without a Framework",
+          "description": "Write a tool-calling agent loop in about twenty lines of Python: a model call, tool calls, two stop conditions and a step limit. No framework needed."
+        },
+        {
+          "src": "spine/02-knowledge/README.md",
+          "nav": "2. Knowledge",
+          "title": "Give an AI Agent Knowledge and Memory with BM25",
+          "description": "Add a knowledge base to an AI agent with BM25 retrieval, no embeddings API, plus memory across turns, so it refunds the right amount under the policy."
+        },
+        {
+          "src": "spine/03-graded/README.md",
+          "nav": "3. Graded",
+          "title": "How to Test an AI Agent: Grade Its Actions in CI",
+          "description": "Grade an AI agent on what it did, not on what it said. Build a suite of cases, a judge rubric and a CI step that runs on every pull request without a key."
+        },
+        {
+          "src": "spine/04-observed/README.md",
+          "nav": "4. Observed",
+          "title": "Trace an AI Agent with OpenTelemetry: Tokens and Cost",
+          "description": "Give every agent run an OpenTelemetry trace: an agent span, a span for each model call and each tool call, with tokens and cost recorded on them."
+        }
+      ]
+    },
+    {
+      "name": "Appendix",
+      "pages": [
+        {
+          "src": "appendix/README.md",
+          "nav": "Appendix index",
+          "title": "LLM Engineering Topics: Reference and Runnable Code",
+          "description": "Reference topics for LLM engineers, each with a written guide and runnable code: prompting, RAG, fine-tuning, evaluation, MCP, agents and observability."
+        },
+        {
+          "src": "appendix/foundations/README.md",
+          "nav": "LLM foundations",
+          "title": "LLM Foundations: Tokens, Embeddings and Context Windows",
+          "description": "How LLMs work from the outside: tokens, embeddings, the context window, sampling, effort, API calls, and how to choose a model and estimate its cost."
+        },
+        {
+          "src": "appendix/prompt-engineering/README.md",
+          "nav": "Prompt engineering",
+          "title": "Prompt Engineering: Few-Shot, Structured Output, Effort",
+          "description": "Practical prompt engineering: zero-shot and few-shot prompts, chain of thought, schema-checked output, vision inputs, and effort on reasoning models."
+        },
+        {
+          "src": "appendix/rag/README.md",
+          "nav": "RAG systems",
+          "title": "RAG Systems: Chunking, Hybrid Retrieval and Evaluation",
+          "description": "Build retrieval-augmented generation: chunking strategies, dense, sparse and hybrid search, HyDE, corrective and graph RAG, and how to evaluate retrieval."
+        },
+        {
+          "src": "appendix/fine-tuning/README.md",
+          "nav": "Fine-tuning",
+          "title": "Fine-Tuning LLMs: When to Do It, LoRA, QLoRA, Merging",
+          "description": "Decide whether to fine-tune at all, then do it on open weights: LoRA and QLoRA, data preparation, training settings, model merging and common pitfalls."
+        },
+        {
+          "src": "appendix/evaluation/README.md",
+          "nav": "Evaluation",
+          "title": "LLM Evaluation: LLM-as-Judge, Benchmarks, A/B Tests",
+          "description": "Measure LLM quality: automated metrics, LLM-as-judge with rubrics and pairwise comparison, known judge biases, benchmarks, human review and A/B tests."
+        },
+        {
+          "src": "appendix/deployment/README.md",
+          "nav": "Deployment",
+          "title": "Deploying LLM Apps: Streaming, Retries and Self-Hosting",
+          "description": "Serve LLM features in production: hosted APIs or self-hosting, streaming and time to first token, retries and fallbacks, scaling, cost and edge models."
+        },
+        {
+          "src": "appendix/optimization/README.md",
+          "nav": "Optimization",
+          "title": "LLM Cost Optimization: Prompt Caching, Routing, Batching",
+          "description": "Cut LLM cost and latency: prompt caching on Anthropic and OpenAI, semantic caches, model routing, quantization and token budgets, with worked numbers."
+        },
+        {
+          "src": "appendix/agent-frameworks/README.md",
+          "nav": "Agent frameworks",
+          "title": "AI Agent Frameworks: LangGraph, Agent SDKs, Multi-Agent",
+          "description": "Compare ways to build agents: LangChain and LangGraph, agent SDKs, supervisor and swarm patterns, human approval steps, and tool design for agents."
+        },
+        {
+          "src": "appendix/observability/README.md",
+          "nav": "Observability",
+          "title": "LLM Observability: Tracing, Cost Tracking, Drift",
+          "description": "Watch LLM apps in production: distributed tracing, cost tracking and budget alerts, drift detection, prompt versioning and feedback loops."
+        },
+        {
+          "src": "appendix/evalops/README.md",
+          "nav": "EvalOps",
+          "title": "EvalOps: LLM Regression Tests in CI/CD",
+          "description": "Run LLM evaluation continuously: automated pipelines, synthetic test data, regression tests in CI/CD, production evaluation and adversarial tests."
+        },
+        {
+          "src": "appendix/guardrails/README.md",
+          "nav": "Gateway and guardrails",
+          "title": "LLM Guardrails and API Gateway: Injection, PII, Limits",
+          "description": "Protect an LLM app with a gateway and guardrails: authentication, rate limits, prompt injection detection, PII redaction, output checks and audit logs."
+        },
+        {
+          "src": "appendix/memory/README.md",
+          "nav": "Memory and context",
+          "title": "LLM Memory: Short-Term, Long-Term and Hierarchical",
+          "description": "Give LLM apps memory: conversation buffers, long-term vector memory, layered memory systems, summarization, user profiles and multi-session support."
+        },
+        {
+          "src": "appendix/context-engineering/README.md",
+          "nav": "Context engineering",
+          "title": "Context Engineering: What Belongs in the Context Window",
+          "description": "Design what enters the context window: context failure modes, observation masking, prefix caching, compression, and token budgets for each part."
+        },
+        {
+          "src": "appendix/agent-harness/README.md",
+          "nav": "Agent harness and loops",
+          "title": "Agent Harness and Loop Engineering: Budgets, Resume",
+          "description": "Build agent loops that stop, survive crashes and stay in budget: loop shapes, task budgets, outcome grading, durable journals and approval checkpoints."
+        },
+        {
+          "src": "appendix/mcp/README.md",
+          "nav": "MCP and tool design",
+          "title": "MCP and Tool Design: Build Tools Agents Use Correctly",
+          "description": "Build tools that agents call correctly: the Model Context Protocol, MCP servers in Python, tool descriptions, schemas, error handling and A2A."
+        },
+        {
+          "src": "appendix/multimodal/README.md",
+          "nav": "Multimodal",
+          "title": "Multimodal LLMs: Vision, Images, Speech and Video",
+          "description": "Work with images, audio and video in LLM apps: vision and OCR, image generation, transcription, text to speech, voice agents and multimodal RAG."
+        },
+        {
+          "src": "appendix/graph-engineering/README.md",
+          "nav": "Graph engineering",
+          "title": "Graph Engineering: State Graphs, Checkpoints, Graph RAG",
+          "description": "Use graphs for control flow and for knowledge: state graphs, reducers, checkpointers, knowledge graph construction, entity resolution and Graph RAG."
+        }
+      ]
+    }
+  ]
+}
