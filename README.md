@@ -558,6 +558,9 @@ llm-engineering-playground/
 - [Anthropic Prompt Caching](https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching)
 - [Anthropic: Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents)
 
+### Books
+- [Everything Data Structures](https://dnakhoa.github.io/everything-data-structures/): a free book by the same author. Closest to this course are the chapters on [vector indexes](https://dnakhoa.github.io/everything-data-structures/volume-6/ch33-vector-indexes-nearest-neighbor-search-at-embedding-scale.html), [RAG](https://dnakhoa.github.io/everything-data-structures/volume-6/ch34-retrieval-augmented-generation-as-data-structure-composition.html) and [LLM inference servers](https://dnakhoa.github.io/everything-data-structures/volume-6/ch37-inside-the-model-server.html)
+
 ### Communities
 - r/LocalLLaMA (Reddit)
 - Hugging Face Discord
