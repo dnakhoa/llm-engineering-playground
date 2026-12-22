@@ -130,13 +130,17 @@ Every LLM call has this structure:
 - **The model doesn't "remember" between API calls.** Every call is stateless — you re-send the full conversation history each time.
 - **Hitting the context limit truncates your input**, not your output. You'll see the model losing track of early instructions — a sign your context is too long.
 
-### Context limit by model tier (approximate, 2025-2026)
+### Context limit by model tier (checked December 2026)
 
 | Model tier | Example | Context limit | Best for |
 |-----------|---------|--------------|---------|
-| Small / fast | GPT-4o mini, Haiku 4.5 | 128k | High volume, simple tasks |
-| Standard | GPT-4o, Sonnet 4.6 | 200k | Most production use cases |
-| Large / smart | o3, Opus 4.8, Fable 5 | 200k–1M | Hard reasoning, research |
+| Small / fast | GPT-6 Luna, Haiku 5.5 | ~1M (OpenAI) | High volume, simple tasks |
+| Standard | GPT-6.2 Sol, Sonnet 5.6 | ~1M (OpenAI) | Most production use cases |
+| Large / smart | GPT-6.3 Astra, Opus 5.6, Fable 5.2 | ~1M (OpenAI) | Hard reasoning, research |
+
+A large limit is not a target. OpenAI charges double the input rate for the whole
+request once it passes 272K input tokens, and quality drops as the context fills with
+text that doesn't matter.
 
 ---
 
@@ -159,11 +163,17 @@ These control how the model picks the next token. Wrong settings cause outputs t
 #   - creative writing, brainstorming, diversity of outputs
 
 response = client.chat.completions.create(
-    model="gpt-4o",
-    temperature=0.0,   # deterministic
+    model="gpt-6-luna",
+    reasoning_effort="none",   # GPT-6 accepts temperature only at effort none
+    temperature=0.0,           # as repeatable as it gets
     messages=[{"role": "user", "content": "What is 2+2?"}]
 )
 ```
+
+> **Many current models have dropped these controls.** Claude Opus 4.7 and later return
+> a 400 for a non-default `temperature`, and GPT-6 accepts it only at effort `none`.
+> On those models you steer with **effort** and with the prompt. The provider layer
+> in [`llm/`](../../llm/README.md) records what each model accepts and drops the rest.
 
 ### Top-p (nucleus sampling)
 
@@ -177,9 +187,8 @@ Sets the maximum response length. Always set this — without it, the model may 
 
 ```python
 response = client.chat.completions.create(
-    model="gpt-4o",
-    temperature=0.3,
-    max_tokens=500,    # hard cap on output
+    model="gpt-6-luna",
+    max_completion_tokens=500,   # hard cap on output, thinking included
     messages=[{"role": "user", "content": "Explain transformers."}]
 )
 ```
@@ -196,11 +205,11 @@ client = OpenAI()
 
 response = client.chat.completions.create(
     # ── What model to use ────────────────────────────────────
-    model="gpt-4o-mini",
+    model="gpt-6-luna",
 
-    # ── Sampling parameters ──────────────────────────────────
-    temperature=0.3,
-    max_tokens=1024,
+    # ── How hard to think, and how much to write ─────────────
+    reasoning_effort="low",
+    max_completion_tokens=1024,
 
     # ── The messages array (the context window content) ──────
     messages=[
@@ -246,30 +255,36 @@ Career-changers often default to the largest model "to be safe." This is wrong. 
 ```
 Task                          → Model tier
 ─────────────────────────────────────────────────────────
-Classify sentiment (simple)   → Small (GPT-4o mini, Haiku 4.5)
+Classify sentiment (simple)   → Small (GPT-6 Luna, Haiku 5.5)
 Extract JSON from text        → Small / Standard
 Summarize a document          → Small / Standard
-Write production code         → Standard (GPT-4o, Sonnet 5)
-Reason through a math proof   → Large / Reasoning (GPT-5.6, Opus 4.8)
+Write production code         → Standard (GPT-6.2 Sol, Sonnet 5.6)
+Reason through a math proof   → Large (GPT-6.3 Astra, Opus 5.6)
 Creative long-form writing    → Standard / Large
-Multi-step research task      → Large / Reasoning (GPT-5.6-sol, Fable 5)
+Multi-step research task      → Large (GPT-6.3 Astra, Fable 5.2)
 ```
 
 **Cost ratio example (approximate)**:
-- Small: $0.15/1M input tokens
-- Standard: $2.50–3/1M input tokens
-- Large: $5–10/1M input tokens
-- Reasoning: $10–75/1M input tokens (+ reasoning token costs)
+- Small: $0.10/1M input tokens
+- Standard: $2/1M input tokens
+- Large: $4–8/1M input tokens
+- Output costs five times input on all of these, and thinking bills as output
 
-A task that runs 10,000 times/day costs $1.50/day on small vs $25–750/day on large. Right-sizing is an economic decision, not just a technical one.
+A task that runs 10,000 times/day at 1,000 input tokens costs $1/day in input on small vs $40–80/day on large. Right-sizing is an economic decision, not just a technical one.
 
-### Model Landscape (July 2026)
+### Model Landscape (December 2026)
 
-| Provider | Small | Standard | Large / Reasoning |
-|----------|-------|----------|-------------------|
-| OpenAI | gpt-4o-mini | gpt-4o | gpt-5.6, gpt-5.6-sol |
-| Anthropic | Haiku 4.5 | Sonnet 5 | Opus 4.8, Fable 5 |
-| DeepSeek | deepseek-chat | deepseek-v3 | deepseek-r1 |
+| Provider | Small | Standard | Large |
+|----------|-------|----------|-------|
+| [OpenAI](https://developers.openai.com/api/docs/models) | gpt-6-luna | gpt-6.2-sol | gpt-6.3-astra |
+| [Anthropic](https://platform.claude.com/docs/en/models/overview) | claude-haiku-5-5 | claude-sonnet-5-6 | claude-opus-5-6, claude-fable-5-2 |
+| [DeepSeek](https://api-docs.deepseek.com/quick_start/pricing) | deepseek-flash | deepseek-v4-pro | — |
+
+Model names go out of date within months. OpenAI shuts down `gpt-4o` and its mini <!-- historical-exception -->
+version on 14 January 2027, and DeepSeek retired `deepseek-chat` and <!-- historical-exception -->
+`deepseek-reasoner` in July 2026. <!-- historical-exception -->
+Keep the model ID in configuration, and check the
+vendor's deprecations page before you copy one from a tutorial, this one included.
 
 ---
 

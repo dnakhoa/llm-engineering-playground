@@ -69,9 +69,8 @@ Output JSON only:
 {{"accuracy": int, "relevance": int, "clarity": int, "completeness": int, "overall": int, "reason": str}}"""
 
     result = client.chat.completions.create(
-        model="gpt-4o",
+        model="gpt-6-sol",
         response_format={"type": "json_object"},
-        temperature=0.0,
         messages=[{"role": "user", "content": prompt}]
     )
     return json.loads(result.choices[0].message.content)
@@ -99,9 +98,8 @@ def pairwise_compare(question: str, response_a: str, response_b: str) -> str:
         first, second, mapping = response_b, response_a, {"first": "B", "second": "A"}
 
     result = client.chat.completions.create(
-        model="gpt-4o",
+        model="gpt-6-sol",
         response_format={"type": "json_object"},
-        temperature=0.0,
         messages=[{"role": "user", "content": f"""Which response better answers the question? Be objective.
 
 QUESTION: {question}
@@ -121,7 +119,7 @@ JSON: {{"winner": "first"|"second"|"tie", "reason": str}}"""}]
 | **Position bias** | Prefers whichever response appears first | Randomize order; run both orderings |
 | **Length bias** | Prefers longer responses | Add "length is irrelevant" to rubric |
 | **Verbosity bias** | Rewards confident-sounding prose | Use concrete rubric criteria |
-| **Self-preference** | GPT-4 prefers GPT-4 outputs | Use a diverse panel or third model |
+| **Self-preference** | A model rates its own family's outputs higher | Use a diverse panel or third model |
 | **Anchoring** | First score affects subsequent scores | Score each response independently |
 
 ### Calibrate Your Judge Against Humans
@@ -344,7 +342,7 @@ def llm_judge_direct(
     question: str,
     response: str,
     rubric: str,
-    judge_model: str = "gpt-4o",
+    judge_model: str = "gpt-6-sol",
 ) -> dict:
     """
     Single-call direct scoring with a detailed rubric.
@@ -380,7 +378,7 @@ def pairwise_compare(
     question: str,
     response_a: str,
     response_b: str,
-    judge_model: str = "gpt-4o",
+    judge_model: str = "gpt-6-sol",
 ) -> str:  # "A", "B", or "tie"
     """
     Compare two responses — winner is better.
@@ -437,7 +435,7 @@ Known biases in LLM judges and how to address them:
 | **Position bias** | Prefers first item in pairwise | Randomize order, run both orderings |
 | **Length bias** | Prefers longer responses | Add "length is irrelevant" to rubric; normalize by length |
 | **Verbosity bias** | Rewards confident-sounding prose | Use rubrics with concrete criteria, not "quality" |
-| **Self-preference** | GPT-4 prefers GPT-4 outputs | Use a diverse panel of judges or a third model |
+| **Self-preference** | A model rates its own family's outputs higher | Use a diverse panel of judges or a third model |
 | **Anchoring** | First score anchors subsequent ones | Score each response independently |
 
 ```python
@@ -461,7 +459,7 @@ Rate 1-5 on: accuracy, relevance, completeness, conciseness.
 JSON: {{"accuracy": int, "relevance": int, "completeness": int, "conciseness": int, "overall": int}}"""
 
     result = client.chat.completions.create(
-        model="gpt-4o",
+        model="gpt-6-sol",
         response_format={"type": "json_object"},
         messages=[{"role": "user", "content": prompt}]
     )

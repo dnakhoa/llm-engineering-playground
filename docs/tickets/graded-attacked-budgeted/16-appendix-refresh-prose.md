@@ -23,3 +23,4 @@ Spec: docs/specs/graded-attacked-budgeted.md · Glossary: CONTEXT.md
 
 - [ ] Fix the pre-existing `ImportError` in `appendix/agent-harness/harness_example.py`: running it imports `loops/research_loop.py`, whose `from ..harness.journal import Journal` is a relative import beyond the top-level package.
 - [ ] Move `appendix/fine-tuning/finetune_example.py` off the old trl `SFTTrainer` signature (`tokenizer=`, `dataset_text_field=`, `max_seq_length=`, `packing=` passed to `SFTTrainer` itself) onto the current trl API, verified against trl's own docs.
+- 2026-12-23: model tables, retired models, service changes (self-serve fine-tuning closed, Sora, DALL-E, Whisper and TTS shutdowns) and the lint baseline are done. Still open: "last verified" dates, empty intros, saturated-benchmark notes, and the two items above.

@@ -17,17 +17,5 @@
 #
 # Ticket 14 (Appendix code and notebooks) took out 20 files; 19 remain.
 # Ticket 15 (MCP 2026-07-28 and agent frameworks) took out 5 files; 14 remain.
-appendix/foundations/README.md
-appendix/prompt-engineering/README.md
-appendix/rag/README.md
-appendix/fine-tuning/README.md
-appendix/deployment/README.md
-appendix/optimization/README.md
-appendix/observability/README.md
-appendix/memory/README.md
-appendix/multimodal/README.md
 CHANGELOG.md
-README.md
-SETUP.md
-demo.py
 shared/provider.py

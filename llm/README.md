@@ -188,6 +188,5 @@ reporting green for behaviour nobody ran.
 - The layer speaks raw JSON over a `Transport` rather than using vendor SDKs,
   because the outgoing request is the seam the Checks assert on and the thing
   the replay transport records. An SDK would hide it.
-- `shared/provider.py` is the course's old provider helper. The Appendix code
-  and notebooks no longer use it (ticket 14); `demo.py` and the MCP example still
-  do until they move, and then it is deleted.
+- `shared/provider.py` is the course's old provider helper. Nothing in the
+  course calls it any more; ticket 17 deletes it.

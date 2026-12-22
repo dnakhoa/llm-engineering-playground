@@ -132,9 +132,10 @@ class SlidingWindowMemory(ConversationBuffer):
 ```python
 # memory/long_term.py
 from typing import List, Dict, Optional
-from langchain.vectorstores import Chroma
-from langchain.embeddings import HuggingFaceEmbeddings
-from langchain.docstore.document import Document
+# pip install langchain-chroma langchain-huggingface
+from langchain_chroma import Chroma
+from langchain_core.documents import Document
+from langchain_huggingface import HuggingFaceEmbeddings
 import hashlib
 from datetime import datetime
 

@@ -70,7 +70,7 @@ OPENAI_API_KEY=sk-...
 | Hugging Face | https://huggingface.co/settings/tokens | Free tier available |
 | Langfuse (Module 08) | https://cloud.langfuse.com | Free tier available |
 
-> **Budget tip:** Modules 1–6 cost less than $1 total using `gpt-4o-mini`.
+> **Budget tip:** every Spine Check runs offline for $0. With a live key, small models such as `gpt-6-luna` cost $0.10 per million input tokens.
 > Fine-tuning (Module 03) requires GPU access — use Google Colab or Kaggle if you don't have local GPU.
 
 ---

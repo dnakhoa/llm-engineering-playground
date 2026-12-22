@@ -86,8 +86,8 @@ class Person(BaseModel):
     occupation: str
 
 # .parse() + response_format=Pydantic model → guaranteed schema-conformant output
-completion = client.beta.chat.completions.parse(
-    model="gpt-4o-mini",
+completion = client.chat.completions.parse(
+    model="gpt-6-luna",
     response_format=Person,
     messages=[{
         "role": "user",
@@ -141,7 +141,7 @@ class Person(BaseModel):
 
 # Works identically for Anthropic via instructor.from_anthropic(Anthropic())
 person = client.chat.completions.create(
-    model="gpt-4o-mini",
+    model="gpt-6-luna",
     response_model=Person,
     messages=[{"role": "user", "content": "Jane is 33 years old."}]
 )
@@ -190,7 +190,7 @@ client = OpenAI()
 
 # Option A: URL (simplest)
 response = client.chat.completions.create(
-    model="gpt-4o",
+    model="gpt-6-luna",
     messages=[{
         "role": "user",
         "content": [
@@ -205,7 +205,7 @@ with open("screenshot.png", "rb") as f:
     b64 = base64.b64encode(f.read()).decode()
 
 response = client.chat.completions.create(
-    model="gpt-4o",
+    model="gpt-6-luna",
     messages=[{
         "role": "user",
         "content": [

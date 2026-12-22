@@ -51,7 +51,8 @@ def fixed_chunk(text, chunk_size=512, overlap=50):
 Split by paragraphs first, then sentences, then words — preserving natural boundaries.
 
 ```python
-from langchain.text_splitter import RecursiveCharacterTextSplitter
+# pip install langchain-text-splitters
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 splitter = RecursiveCharacterTextSplitter(
     chunk_size=512,

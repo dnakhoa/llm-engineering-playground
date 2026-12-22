@@ -43,10 +43,11 @@ Deploying LLMs to production requires careful consideration of infrastructure, p
 ### 2. Self-Hosted Open Source Models
 
 **Popular Models:**
-- Llama 2/3 (Meta)
-- Mistral/Mixtral (Mistral AI)
-- Falcon (TII)
+- Llama (Meta)
+- Qwen (Alibaba)
+- Mistral (Mistral AI)
 - Gemma (Google)
+- DeepSeek (DeepSeek)
 
 **Deployment Platforms:**
 - **Hugging Face Inference Endpoints**: Managed hosting
@@ -112,14 +113,14 @@ client = OpenAI()
 
 # Without streaming: user waits 3-8 seconds for full response
 response = client.chat.completions.create(
-    model="gpt-4o",
+    model="gpt-6-luna",
     messages=[{"role": "user", "content": "Write a short poem about Python."}]
 )
 print(response.choices[0].message.content)   # whole response at once
 
 # With streaming: user sees first tokens in <500ms
 stream = client.chat.completions.create(
-    model="gpt-4o",
+    model="gpt-6-luna",
     stream=True,   # ← the only change
     messages=[{"role": "user", "content": "Write a short poem about Python."}]
 )
@@ -146,7 +147,7 @@ def stream_with_ttft(prompt: str) -> dict:
     full_text = ""
 
     stream = client.chat.completions.create(
-        model="gpt-4o", stream=True,
+        model="gpt-6-luna", stream=True,
         messages=[{"role": "user", "content": prompt}]
     )
 
@@ -182,7 +183,7 @@ async def chat_stream(body: dict):
     """Stream LLM response as SSE to the client."""
     async def generate():
         stream = client.chat.completions.create(
-            model="gpt-4o", stream=True,
+            model="gpt-6-luna", stream=True,
             messages=body["messages"]
         )
         for chunk in stream:
@@ -223,7 +224,7 @@ client = OpenAI()
 
 def llm_call_with_retry(
     messages: list,
-    model: str = "gpt-4o",
+    model: str = "gpt-6-luna",
     max_retries: int = 3,
     base_delay: float = 1.0,
 ) -> str:
@@ -267,7 +268,7 @@ def llm_call_with_retry(
     raise RuntimeError("Max retries exceeded")
 
 
-def llm_with_fallback(messages: list, primary: str = "gpt-4o", fallback: str = "gpt-4o-mini") -> str:
+def llm_with_fallback(messages: list, primary: str = "gpt-6-sol", fallback: str = "gpt-6-luna") -> str:
     """Try primary model; fall back to cheaper model on failure."""
     try:
         return llm_call_with_retry(messages, model=primary)
@@ -278,8 +279,8 @@ def llm_with_fallback(messages: list, primary: str = "gpt-4o", fallback: str = "
 
 **Graceful degradation hierarchy**:
 ```
-1. Try primary model (e.g. gpt-4o)
-2. On failure → try fallback model (e.g. gpt-4o-mini)
+1. Try primary model (e.g. gpt-6-sol)
+2. On failure → try fallback model (e.g. gpt-6-luna, or another provider)
 3. On failure → try cached response if available
 4. On failure → return a helpful error message (never expose stack traces)
 ```
