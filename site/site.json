@@ -3,8 +3,8 @@
   "description": "A free, hands-on course that takes one AI support agent to production: a loop with no framework, checks that grade its actions, traces and cost.",
   "author": "Ngoc Anh Khoa Doan",
   "author_url": "https://github.com/dnakhoa",
-  "repo": "dnakhoa/llm-engineering-playground",
-  "base_url": "https://dnakhoa.github.io/llm-engineering-playground/",
+  "repo": "dnakhoa/agent-to-production",
+  "base_url": "https://dnakhoa.github.io/agent-to-production/",
   "goatcounter": "everything-data-structures",
   "must_list": [
     "spine/*/README.md",

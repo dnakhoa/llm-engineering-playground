@@ -28,7 +28,7 @@ import pytest
 REPO = Path(__file__).resolve().parent.parent
 LESSON = REPO / "spine" / "01-loop"
 NOTEBOOK = LESSON / "loop.ipynb"
-CLONE_NAME = "llm-engineering-playground"
+CLONE_NAME = "agent-to-production"
 
 COLAB_LINK = re.compile(r"https://colab\.research\.google\.com/github/[^\s)\"'\]]+")
 GITHUB_CLONE_URL = re.compile(r"https://github\.com/[^\s\"']+?\.git")

@@ -477,7 +477,7 @@ def test_a_run_that_passes_nothing_still_shares_the_course(tmp_path):
 # ── The skill ─────────────────────────────────────────────────────────────────
 
 SKILL = ROOT / "skills" / "grader" / "SKILL.md"
-INSTALL = "npx skills add dnakhoa/llm-engineering-playground --skill grader"
+INSTALL = "npx skills add dnakhoa/agent-to-production --skill grader"
 
 
 def _frontmatter(text):

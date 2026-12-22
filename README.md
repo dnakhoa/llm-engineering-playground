@@ -1,8 +1,8 @@
 # Graded, Attacked, Budgeted — take one agent to production
 
-[![CI](https://github.com/dnakhoa/llm-engineering-playground/actions/workflows/ci.yml/badge.svg)](https://github.com/dnakhoa/llm-engineering-playground/actions/workflows/ci.yml)
+[![CI](https://github.com/dnakhoa/agent-to-production/actions/workflows/ci.yml/badge.svg)](https://github.com/dnakhoa/agent-to-production/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Open Spine 1 in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/dnakhoa/llm-engineering-playground/blob/main/spine/01-loop/loop.ipynb)
+[![Open Spine 1 in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/dnakhoa/agent-to-production/blob/main/spine/01-loop/loop.ipynb)
 
 > **Your agent isn't done until it's graded, attacked and budgeted.**
 
@@ -23,7 +23,7 @@ course's Checks against your agent, Offline and free by default, and links each
 failure to the lesson that covers it. Install it in one command, no clone:
 
 ```bash
-npx skills add dnakhoa/llm-engineering-playground --skill grader
+npx skills add dnakhoa/agent-to-production --skill grader
 ```
 
 Then ask your coding agent to "grade my agent". See [skills/grader](skills/grader/SKILL.md).
@@ -47,8 +47,8 @@ multimodal and more. It's refreshed onto current models.
 ## Run the Checks in one minute
 
 ```bash
-git clone https://github.com/dnakhoa/llm-engineering-playground.git
-cd llm-engineering-playground
+git clone https://github.com/dnakhoa/agent-to-production.git
+cd agent-to-production
 pip install -r requirements.txt
 python -m checks --mode offline      # no key, no network, $0
 ```
@@ -368,7 +368,7 @@ Follow the Spine in order, and open an Appendix topic whenever a module leaves y
 ## Project Structure
 
 ```
-llm-engineering-playground/
+agent-to-production/
 ├── README.md                          # This file
 ├── demo.py                            # ★ 60-second demo (auto-detects provider)
 ├── SETUP.md                           # Environment setup guide

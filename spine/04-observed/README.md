@@ -2,7 +2,7 @@
 
 _Last verified: 2026-09-27_
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/dnakhoa/llm-engineering-playground/blob/main/spine/04-observed/observed.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/dnakhoa/agent-to-production/blob/main/spine/04-observed/observed.ipynb)
 
 **What your agent can do at the end:** every Case it works leaves an
 OpenTelemetry trace: one agent span, a chat span for each model call and a

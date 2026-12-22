@@ -1,9 +1,9 @@
 name: Website
 
-# Builds the site and checks its links on every pull request. Publishing is off until
-# the repository variable PUBLISH_SITE is set to "true": GitHub Pages addresses do not
-# redirect after a repository rename, so settle the name first, then set base_url in
-# site/site.json to match.
+# Builds the site and checks its links on every pull request, and publishes from main when
+# the repository variable PUBLISH_SITE is "true" (so a fork builds without deploying).
+# GitHub Pages addresses do not redirect after a repository rename: base_url in
+# site/site.json must match the repository's name.
 
 on:
   pull_request:

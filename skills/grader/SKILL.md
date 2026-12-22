@@ -2,7 +2,7 @@
 name: grader
 description: Grade the Reader's own Flagship Agent against the course's Checks (python -m checks.grader), explain each failure with a link to the Spine lesson section that covers it, and end with the "Passed through module N" line and one line of share text. Offline by default, which is free and needs no key; live only when the Reader explicitly asks. Use when the Reader asks to grade, check or test their agent against the course, asks why a Check failed, or wants their result badge.
 license: MIT
-compatibility: Needs Python 3.11+ and a checkout of the course repository (github.com/dnakhoa/llm-engineering-playground), where the Checks live.
+compatibility: Needs Python 3.11+ and a checkout of the course repository (github.com/dnakhoa/agent-to-production), where the Checks live.
 ---
 
 # Grader
@@ -15,7 +15,7 @@ that teaches the fix.
 Install (one command, no clone of the course needed for the skill itself):
 
 ```bash
-npx skills add dnakhoa/llm-engineering-playground --skill grader
+npx skills add dnakhoa/agent-to-production --skill grader
 ```
 
 ## 1. Find the course
@@ -26,7 +26,7 @@ Reader names. Run every command below from that folder.
 
 If there is none, say that the Checks need the course code, and give the
 Reader the command to get it
-(`git clone https://github.com/dnakhoa/llm-engineering-playground.git`).
+(`git clone https://github.com/dnakhoa/agent-to-production.git`).
 Do not clone it yourself unless they say to.
 
 **Setup.** The course's packages come from `pip install -r requirements.txt`
