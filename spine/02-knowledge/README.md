@@ -2,7 +2,7 @@
 
 _Last verified: 2026-09-27_
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/dnakhoa/llm-engineering-playground/blob/main/spine/02-knowledge/knowledge.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/dnakhoa/agent-to-production/blob/main/spine/02-knowledge/knowledge.ipynb)
 
 **What your agent can do at the end:** resolve Cases whose right answer is in
 Acme Notes' policies. It refunds a downgrade by exactly the prorated amount,

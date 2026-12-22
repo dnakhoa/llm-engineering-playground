@@ -2,7 +2,7 @@
 
 _Last verified: 2026-09-26_
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/dnakhoa/llm-engineering-playground/blob/main/spine/01-loop/loop.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/dnakhoa/agent-to-production/blob/main/spine/01-loop/loop.ipynb)
 
 **What your agent can do at the end:** resolve one real Case. A customer on
 Acme Notes' Free plan asks to move to Pro, and your agent looks the account up,

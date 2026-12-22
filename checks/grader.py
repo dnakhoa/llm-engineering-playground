@@ -52,7 +52,7 @@ from .cli import (
 )
 from .suites import Suite, discover_suites
 
-COURSE_URL = "https://github.com/dnakhoa/llm-engineering-playground"
+COURSE_URL = "https://github.com/dnakhoa/agent-to-production"
 ROOT = Path(__file__).resolve().parent.parent
 SPINE = ROOT / "spine"
 #: The reference Flagship Agent's code: an agent from here earns no badge.

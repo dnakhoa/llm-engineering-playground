@@ -2,7 +2,7 @@
 
 _Last verified: 2026-09-27_
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/dnakhoa/llm-engineering-playground/blob/main/spine/03-graded/graded.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/dnakhoa/agent-to-production/blob/main/spine/03-graded/graded.ipynb)
 
 **What your agent can do at the end:** nothing new, on purpose. What changes
 is that you can prove what it does. Its behaviour is pinned by a suite of Cases

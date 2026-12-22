@@ -285,6 +285,6 @@ The old modules move to an **Appendix** and get a correctness-only refresh: curr
 ## Further Notes
 
 - **Hugging Face Space mode**: the public Space defaults to replaying recorded Cases, which is free and deterministic. A live mode, if enabled, uses the maintainer's key under a Spend Cap. Visitors are never asked to paste API keys into the Space.
-- **Repo rename** to `agent-to-production` is agreed. It happens at launch, and GitHub redirects old URLs.
+- **Repo rename** to `agent-to-production` happened on 23 December 2026, before the course website went live. GitHub redirects the old repository URLs.
 - **Drop cadence** is monthly with a fixed shape (see story 58). Scoreboard #1 ships with the launch.
 - Model facts used here (current IDs, prices, the MCP `2026-07-28` changes, OpenAI deprecations) come from research on 2026-09-26. Each must be re-verified against vendor docs when the model registry and the Appendix refresh are written, and any not confirmed by a vendor source are left out.
